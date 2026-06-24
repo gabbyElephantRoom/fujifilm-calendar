@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fujifilm | Marketing Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Fujifilm palette */
+    --red: #E60012;
+    --red-dark: #C4000F;
+    --accent: #F9A720;          /* ER amber */
+    --accent-dark: #D98E0E;     /* darker amber (hover) */
+    --accent-2: #E8E8EC;        /* neutral light */
+    --bg: #0B0B0F;
+    --surface: #16161C;
+    --surface2: #1F1F27;
+    --border: #2A2A33;
+    --text: #FFFFFF;
+    --muted: #A6A6AD;
+    --dim: #5A5A66;
+    --radius: 10px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── TOP NAV ── */
+  .topbar {
+    background: var(--bg);
+    border-bottom: 3px solid var(--accent);
+    padding: 0 32px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 13px; color: #FFFFFF;
+    letter-spacing: 0.5px;
+  }
+  .brand-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 16px;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: #FFFFFF;
+  }
+  .brand-text span { color: var(--red); }
+  .brand:hover { opacity: 0.85; transition: opacity 0.15s; }
+  .pill-tag {
+    border-radius: 999px;
+    background: rgba(249,167,32,0.15);
+    border: 1px solid rgba(249,167,32,0.45);
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 10px;
+    text-transform: uppercase; letter-spacing: 1.2px;
+    padding: 4px 10px;
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .overline {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 2.5px;
+    color: var(--accent); margin-bottom: 6px;
+  }
+  h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 34px;
+    text-transform: uppercase; line-height: 1;
+    color: #FFFFFF;
+  }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .btn {
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    border: none; padding: 10px 20px;
+    cursor: pointer; border-radius: var(--radius);
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  .btn-outline:hover { background: var(--accent); color: var(--bg); }
+
+  /* ── MONTH NAV ── */
+  .cal-nav { display: flex; align-items: center; gap: 12px; }
+  .cal-nav h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 15px;
+    text-transform: uppercase; color: #FFFFFF;
+    min-width: 200px;
+  }
+  .nav-btn {
+    background: var(--surface2);
+    color: #FFFFFF;
+    border: 1px solid var(--border);
+    width: 30px; height: 30px;
+    cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover { background: var(--border); border-color: var(--accent); color: var(--accent); }
+
+  /* ── CALENDAR TABLE ── */
+  .cal-wrap {
+    overflow: hidden;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 16px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 860px;
+    table-layout: fixed;
+  }
+
+  col.label-col { width: 122px; }
+  col.day-col   { width: calc((100% - 122px) / 7); }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0;
+    vertical-align: top;
+  }
+
+  /* MONTH HEADER ROW */
+  .row-month th {
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 2px;
+    color: #FFFFFF; text-align: center;
+    padding: 9px 4px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .row-month th.label-cell {
+    background: var(--bg);
+    border-bottom: 2px solid var(--border);
+  }
+
+  /* DATE ROW */
+  .row-date td {
+    background: var(--surface);
+    text-align: center;
+    padding: 8px 4px;
+    border-bottom: 2px solid var(--border);
+  }
+  .row-date td.label-cell {
+    background: var(--surface2);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800; font-size: 9px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--muted); text-align: right; padding: 8px 10px;
+  }
+  .date-num {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 17px;
+    color: #FFFFFF; display: block;
+  }
+  .date-dow {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 9px;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--dim); display: block; margin-top: 1px;
+  }
+  td.today-col .date-num { color: var(--accent); }
+  td.today-col { outline: 2px solid var(--accent); outline-offset: -2px; }
+  td.today-col .date-dow { color: var(--accent); opacity: 0.6; }
+
+  /* DATA ROWS */
+  .row-key td,
+  .row-edm td {
+    background: var(--bg);
+    min-height: 50px; height: 50px;
+    padding: 0; cursor: pointer;
+    transition: background 0.12s;
+  }
+  .row-key td:hover:not(.label-cell),
+  .row-edm td:hover:not(.label-cell) { background: #111219; }
+
+  .row-key td.label-cell,
+  .row-edm td.label-cell {
+    background: var(--surface2);
+    padding: 0 10px; text-align: right;
+    cursor: default; border-right: 2px solid var(--border);
+  }
+  .row-key td.label-cell:hover,
+  .row-edm td.label-cell:hover { background: var(--surface2); }
+
+  .row-label {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800; font-size: 9px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: #FFFFFF; display: block;
+  }
+  .row-label-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px; font-weight: 500;
+    color: var(--dim); display: block; margin-top: 2px;
+  }
+
+  /* DIVIDER */
+  .row-divider td {
+    background: var(--bg);
+    height: 6px; padding: 0;
+    border-top: 2px solid var(--surface2);
+    border-bottom: none;
+  }
+  .row-divider td.label-cell { background: var(--bg); }
+
+  /* EVENT PILLS */
+  .cell-inner {
+    width: 100%; height: 100%;
+    min-height: 50px;
+    display: flex; align-items: center;
+    justify-content: center; padding: 4px;
+  }
+
+  .event-pill {
+    width: 100%; min-height: 36px; border-radius: 6px;
+    display: flex; align-items: center;
+    justify-content: center;
+    padding: 5px 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800; font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    text-align: center; line-height: 1.3;
+    cursor: pointer;
+    transition: filter 0.15s;
+    word-break: break-word;
+  }
+  .event-pill:hover { filter: brightness(1.15); }
+
+  .pill-key    { background: var(--accent); color: var(--bg); }
+  .pill-edm    { background: var(--accent); color: var(--bg); }
+
+  .add-prompt {
+    display: none;
+    font-size: 20px; color: var(--border);
+    text-align: center; width: 100%;
+    padding-top: 12px; pointer-events: none;
+  }
+  td:not(.label-cell):hover .add-prompt { display: block; }
+
+  /* ── CHAT SECTION ── */
+  .chat-section {
+    margin-top: 48px;
+    border-top: 3px solid var(--accent);
+    padding-top: 32px;
+  }
+  .chat-header { margin-bottom: 18px; }
+  .chat-header h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 18px;
+    text-transform: uppercase; color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+  .chat-header p { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+  .chat-examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .example-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+    padding: 5px 12px; cursor: pointer; border-radius: var(--radius);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .example-chip:hover { border-color: var(--accent); color: #FFFFFF; }
+
+  .chat-messages {
+    background: #090A10;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    height: 240px; overflow-y: auto;
+    padding: 14px; margin-bottom: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .msg { display: flex; gap: 8px; align-items: flex-start; }
+  .msg-avatar {
+    width: 26px; height: 26px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 9px; flex-shrink: 0;
+  }
+  .msg-user .msg-avatar { background: var(--accent); color: var(--bg); }
+  .msg-assistant .msg-avatar { background: var(--surface2); color: #FFFFFF; }
+  .msg-bubble {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px; font-size: 13px; font-weight: 400;
+    color: var(--muted); line-height: 1.6; max-width: 85%;
+  }
+  .msg-user .msg-bubble { background: #1A1C26; border-color: #32343F; color: #FFFFFF; }
+
+  .chat-input-row { display: flex; gap: 8px; }
+  #chatInput {
+    flex: 1; background: var(--surface2);
+    border: 1px solid var(--border); color: #FFFFFF;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400;
+    border-radius: var(--radius); outline: none;
+    transition: border-color 0.15s;
+  }
+  #chatInput:focus { border-color: var(--accent); }
+  #chatInput::placeholder { color: var(--dim); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 100; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    width: 100%; max-width: 460px; padding: 28px;
+  }
+  .modal h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 16px;
+    text-transform: uppercase; color: #FFFFFF; margin-bottom: 20px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); margin-bottom: 5px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: var(--bg); border: 1px solid var(--border);
+    color: #FFFFFF; padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    border-radius: var(--radius); outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--surface); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+  /* ── DETAIL POPOVER ── */
+  .event-detail {
+    display: none; position: fixed;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 16px; width: 230px;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+  .event-detail.open { display: block; }
+  .event-detail h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900; font-size: 12px;
+    text-transform: uppercase; color: #FFFFFF;
+    margin-bottom: 5px; padding-right: 20px;
+  }
+  .event-detail p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .detail-badge {
+    font-family: 'DM Sans', sans-serif; font-weight: 800;
+    font-size: 9px; text-transform: uppercase; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 8px;
+  }
+  .badge-key, .badge-edm { background: rgba(249,167,32,0.2); color: var(--accent); }
+  .detail-close {
+    position: absolute; top: 8px; right: 10px;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 16px; line-height: 1;
+  }
+  .detail-close:hover { color: #FFFFFF; }
+  .detail-delete {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 9px; text-transform: uppercase;
+    padding: 5px 12px; cursor: pointer; border-radius: var(--radius);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .detail-delete:hover { border-color: #FF6B6B; color: #FF6B6B; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 60px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer p { font-size: 11px; color: var(--dim); font-weight: 500; }
+  .footer a { color: var(--accent); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="topbar">
+  <a class="brand" href="https://fujifilm.com" target="_blank" rel="noopener" aria-label="Fujifilm">
+    <div class="brand-icon">FF</div>
+    <span class="brand-text">FUJI<span>FILM</span></span>
+  </a>
+  <div>
+    <span class="pill-tag">Marketing Calendar</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <div class="overline">Imaging &amp; Innovation</div>
+      <h1>Marketing Activity Calendar</h1>
+    </div>
+    <div class="header-actions">
+      <div class="cal-nav">
+        <button class="nav-btn" onclick="changeMonth(-1)">&#8592;</button>
+        <h2 id="calMonthLabel"></h2>
+        <button class="nav-btn" onclick="changeMonth(1)">&#8594;</button>
+        <button class="btn btn-outline" style="padding:7px 14px;font-size:10px;" onclick="goToToday()">Today</button>
+      </div>
+      <button class="btn btn-outline" onclick="exportCalendar()">Export .ICS</button>
+      <button class="btn" onclick="openAddModal()">+ Add Activity</button>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="cal-wrap">
+    <table id="calTable">
+      <colgroup>
+        <col class="label-col">
+        <col class="day-col"><col class="day-col"><col class="day-col"><col class="day-col">
+        <col class="day-col"><col class="day-col"><col class="day-col">
+      </colgroup>
+      <tbody id="calBody"></tbody>
+    </table>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-section">
+    <div class="chat-header">
+      <div class="overline">AI Assistant</div>
+      <h2>Add Activities by Chat</h2>
+      <p>Describe your upcoming campaigns and I'll drop them straight into the calendar.</p>
+    </div>
+    <div class="chat-examples">
+      <div class="example-chip" onclick="fillExample(this)">Add an EDM on July 5 - Product Launch</div>
+      <div class="example-chip" onclick="fillExample(this)">Add a key date on July 4 - Campaign Start</div>
+      <div class="example-chip" onclick="fillExample(this)">Remove the EDM on June 26</div>
+      <div class="example-chip" onclick="fillExample(this)">Show me this month</div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-assistant">
+        <div class="msg-avatar">FF</div>
+        <div class="msg-bubble">
+          Hi! Your calendar is ready. Tell me what to add — for example: <em>"Add an EDM on July 5 - Product Launch"</em> or <em>"Add a key date on July 4 - Campaign Start".</em>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="e.g. Add an EDM on July 8 - New Camera Release..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="btn" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Fujifilm Marketing Calendar &mdash; Capturing moments, driving growth. <a href='https://fujifilm.com' target="_blank" rel="noopener">fujifilm.com</a></p>
+    <p>Click any empty cell to add &bull; Click any event to view or delete</p>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="modalTitle">Add Activity</h3>
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" id="formTitle" placeholder="e.g. New Camera Launch Campaign" />
+    </div>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" id="formDate" />
+    </div>
+    <div class="form-group">
+      <label>Row / Type</label>
+      <select id="formType">
+        <option value="key">Key Date</option>
+        <option value="edm">EDM / Email</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveEvent()">Save</button>
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL POPOVER -->
+<div class="event-detail" id="eventDetail">
+  <button class="detail-close" onclick="closeDetail()">&#215;</button>
+  <span class="detail-badge" id="detailBadge"></span>
+  <h4 id="detailTitle"></h4>
+  <p id="detailDate"></p>
+  <button class="detail-delete" id="detailDeleteBtn">Delete Event</button>
+</div>
+
+<script>
+const ROWS = [
+  { id:'key',    label:'KEY DATES',   sub:'Holidays & Campaigns', rowClass:'row-key' },
+  { id:'edm',    label:'EDM',         sub:'Email Sends',          rowClass:'row-edm' },
+];
+
+const today = new Date();
+let currentYear  = today.getFullYear();
+let currentMonth = today.getMonth();
+
+function uid() { return Math.random().toString(36).slice(2,10); }
+function toDateStr(d) {
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function formatDisp(s) {
+  const [y,m,d]=s.split('-');
+  const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return parseInt(d)+' '+mn[parseInt(m)-1]+' '+y;
+}
+
+let events = [];
+
+async function loadEvents() {
+  try {
+    const res = await fetch('/api/events');
+    if (!res.ok) throw new Error('Failed to load events');
+    events = await res.json();
+  } catch (err) {
+    console.error(err);
+    alert('Could not load events from server. Check your connection.');
+  }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const MONTHS = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  const DOWS   = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+  document.getElementById('calMonthLabel').textContent = MONTHS[currentMonth]+' '+currentYear;
+
+  const first = new Date(currentYear, currentMonth, 1);
+  let startDow = first.getDay();
+  startDow = (startDow===0) ? 6 : startDow-1;
+  const startDate = new Date(first);
+  startDate.setDate(1-startDow);
+
+  const weeks = [];
+  let cur = new Date(startDate);
+  for (let w=0;w<5;w++) {
+    const week=[];
+    for (let d=0;d<7;d++) { week.push(new Date(cur)); cur.setDate(cur.getDate()+1); }
+    weeks.push(week);
+  }
+
+  const todayStr = toDateStr(today);
+  let html = '';
+
+  weeks.forEach((week, wi) => {
+    let showMonthRow = (wi===0);
+    week.forEach(d => { if (d.getDate()===1 && wi>0) showMonthRow=true; });
+
+    if (showMonthRow) {
+      let spans=[], lastM=null, span=0;
+      week.forEach((d) => {
+        if (d.getMonth()!==lastM) {
+          if (lastM!==null) spans.push({month:lastM,year:d.getFullYear(),span});
+          lastM=d.getMonth(); span=1;
+        } else span++;
+      });
+      spans.push({month:lastM,year:week[week.length-1].getFullYear(),span});
+      html+='<tr class="row-month"><th class="label-cell"></th>';
+      spans.forEach(s => { html+=`<th colspan="${s.span}">${MONTHS[s.month]} ${s.year}</th>`; });
+      html+='</tr>';
+    }
+
+    html+='<tr class="row-date"><td class="label-cell"><span class="row-label">DATE</span></td>';
+    week.forEach(d => {
+      const ds=toDateStr(d);
+      const isToday=(ds===todayStr);
+      const otherM=(d.getMonth()!==currentMonth);
+      html+=`<td class="${isToday?'today-col':''}" style="${otherM?'opacity:0.3':''}">
+        <div style="text-align:center;padding:7px 4px;">
+          <span class="date-num">${d.getDate()}</span>
+          <span class="date-dow">${DOWS[(d.getDay()===0?7:d.getDay())-1]}</span>
+        </div>
+      </td>`;
+    });
+    html+='</tr>';
+
+    ROWS.forEach(row => {
+      html+=`<tr class="${row.rowClass}">`;
+      html+=`<td class="label-cell"><span class="row-label">${row.label}</span><span class="row-label-sub">${row.sub}</span></td>`;
+      week.forEach(d => {
+        const ds=toDateStr(d);
+        const dayEvs=events.filter(e=>e.date===ds&&e.type===row.id);
+        const otherM=(d.getMonth()!==currentMonth);
+        html+=`<td data-date="${ds}" data-type="${row.id}" onclick="cellClick(event,'${ds}','${row.id}')" style="${otherM?'opacity:0.3':''}">`;
+        if (dayEvs.length) {
+          dayEvs.forEach(ev => {
+            html+=`<div class="cell-inner"><div class="event-pill pill-${row.id}" onclick="showDetail(event,'${ev.id}')">${ev.title}</div></div>`;
+          });
+        } else {
+          html+=`<div class="cell-inner"><span class="add-prompt">+</span></div>`;
+        }
+        html+='</td>';
+      });
+      html+='</tr>';
+    });
+
+    if (wi<weeks.length-1) {
+      html+='<tr class="row-divider"><td class="label-cell"></td>';
+      for(let i=0;i<7;i++) html+='<td></td>';
+      html+='</tr>';
+    }
+  });
+
+  document.getElementById('calBody').innerHTML=html;
+}
+
+function changeMonth(dir) {
+  currentMonth+=dir;
+  if(currentMonth>11){currentMonth=0;currentYear++;}
+  if(currentMonth<0){currentMonth=11;currentYear--;}
+  renderCalendar();
+}
+function goToToday() { currentYear=today.getFullYear(); currentMonth=today.getMonth(); renderCalendar(); }
+
+function cellClick(e,date,type) { if(e.target.closest('.event-pill'))return; openAddModal(date,type); }
+
+let editingId=null;
+function openAddModal(prefillDate,prefillType) {
+  editingId=null;
+  document.getElementById('modalTitle').textContent='Add Activity';
+  document.getElementById('formTitle').value='';
+  document.getElementById('formDate').value=prefillDate||toDateStr(today);
+  document.getElementById('formType').value=prefillType||'edm';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+async function saveEvent() {
+  const title=document.getElementById('formTitle').value.trim();
+  const date=document.getElementById('formDate').value;
+  const type=document.getElementById('formType').value;
+  if(!title||!date){alert('Please enter a title and date.');return;}
+  try {
+    let res;
+    if(editingId){
+      res=await fetch(`/api/events/${editingId}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,date,type})});
+    } else {
+      res=await fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:uid(),date,title,type})});
+    }
+    if(!res.ok) throw new Error('API error');
+  } catch(err) {
+    alert('Failed to save event. Please try again.');
+    return;
+  }
+  closeModal();
+  const [y,m]=date.split('-');
+  currentYear=parseInt(y);currentMonth=parseInt(m)-1;
+  await loadEvents();
+  addChatMsg('assistant',`&#x2705; ${editingId?'Updated':'Added'} <strong>${title}</strong> (${type.toUpperCase()}) on ${formatDisp(date)}.`);
+}
+
+function showDetail(e,id) {
+  e.stopPropagation();
+  const ev=events.find(x=>x.id===id);if(!ev)return;
+  const badge=document.getElementById('detailBadge');
+  const typeLabel={key:'Key Date',edm:'EDM / Email'};
+  badge.textContent=typeLabel[ev.type]||ev.type;
+  badge.className=`detail-badge badge-${ev.type}`;
+  document.getElementById('detailTitle').textContent=ev.title;
+  document.getElementById('detailDate').textContent=formatDisp(ev.date);
+  document.getElementById('detailDeleteBtn').onclick=()=>deleteEvent(id);
+  const panel=document.getElementById('eventDetail');
+  panel.style.top=Math.min(e.clientY+10,window.innerHeight-160)+'px';
+  panel.style.left=Math.min(e.clientX+10,window.innerWidth-250)+'px';
+  panel.classList.add('open');
+}
+function closeDetail(){document.getElementById('eventDetail').classList.remove('open');}
+async function deleteEvent(id){
+  const ev=events.find(x=>x.id===id);
+  try {
+    const res=await fetch(`/api/events/${id}`,{method:'DELETE'});
+    if(!res.ok) throw new Error('API error');
+  } catch(err) {
+    alert('Failed to delete event. Please try again.');
+    return;
+  }
+  closeDetail();
+  await loadEvents();
+  if(ev) addChatMsg('assistant',`&#x1F5D1; Removed <strong>${ev.title}</strong> from ${formatDisp(ev.date)}.`);
+}
+document.addEventListener('click',e=>{
+  const d=document.getElementById('eventDetail');
+  if(!d.contains(e.target)&&!e.target.closest('.event-pill'))closeDetail();
+});
+
+function fillExample(el){document.getElementById('chatInput').value=el.textContent;document.getElementById('chatInput').focus();}
+function addChatMsg(role,text){
+  const c=document.getElementById('chatMessages');
+  const div=document.createElement('div');
+  div.className=`msg msg-${role}`;
+  div.innerHTML=`<div class="msg-avatar">${role==='user'?'YOU':'FF'}</div><div class="msg-bubble">${text}</div>`;
+  c.appendChild(div);c.scrollTop=c.scrollHeight;
+}
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();if(!text)return;
+  addChatMsg('user',text);input.value='';
+  setTimeout(()=>processChat(text),350);
+}
+
+async function processChat(text){
+  const lower=text.toLowerCase();
+
+  if(lower.includes('remove')||lower.includes('delete')||lower.includes('cancel')){
+    const dt=extractDate(text);
+    if(dt){
+      const removed=events.filter(e=>e.date===dt);
+      if(removed.length){
+        try {
+          await Promise.all(removed.map(e=>fetch(`/api/events/${e.id}`,{method:'DELETE'})));
+          await loadEvents();
+          addChatMsg('assistant',`&#x1F5D1; Removed ${removed.length} event(s) on ${formatDisp(dt)}.`);
+        } catch(err){ addChatMsg('assistant','Failed to delete event(s). Please try again.'); }
+        return;
+      }
+    }
+    const title=extractAfterDash(text);
+    if(title){
+      const found=events.find(e=>e.title.toLowerCase().includes(title.toLowerCase()));
+      if(found){
+        try {
+          await fetch(`/api/events/${found.id}`,{method:'DELETE'});
+          await loadEvents();
+          addChatMsg('assistant',`&#x1F5D1; Removed <strong>${found.title}</strong>.`);
+        } catch(err){ addChatMsg('assistant','Failed to delete event. Please try again.'); }
+        return;
+      }
+    }
+    addChatMsg('assistant',"Couldn't find a matching event. Specify the date or title.");return;
+  }
+
+  if(lower.includes('add')||lower.includes('schedule')||lower.includes('create')||lower.includes('put')||lower.includes('book')){
+    const dt=extractDate(text);
+    const title=extractEventTitle(text);
+    const type=extractType(lower);
+    if(!dt||!title){addChatMsg('assistant','I need a date and title. Try: <em>"Add an EDM on July 5 - Product Launch"</em>');return;}
+    try {
+      const res=await fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:uid(),date:dt,title,type})});
+      if(!res.ok) throw new Error('API error');
+      const [y,m]=dt.split('-');
+      currentYear=parseInt(y);currentMonth=parseInt(m)-1;
+      await loadEvents();
+      const typeLabel={key:'Key Date',edm:'EDM / Email'};
+      addChatMsg('assistant',`&#x2705; Added <strong>${title}</strong> as <strong>${typeLabel[type]||type}</strong> on ${formatDisp(dt)}.`);
+    } catch(err){ addChatMsg('assistant','Failed to add event. Please try again.'); }
+    return;
+  }
+
+  if(lower.includes('list')||lower.includes('show')||lower.includes('what')||lower.includes('upcoming')){
+    const ms=`${currentYear}-${String(currentMonth+1).padStart(2,'0')}`;
+    const rel=events.filter(e=>e.date.startsWith(ms)).sort((a,b)=>a.date.localeCompare(b.date));
+    if(!rel.length){addChatMsg('assistant','No activities scheduled this month yet.');return;}
+    addChatMsg('assistant','Activities this month:<br>'+rel.map(e=>`&bull; ${formatDisp(e.date)} &mdash; ${e.title} (${e.type.toUpperCase()})`).join('<br>'));return;
+  }
+
+  addChatMsg('assistant','Try: <em>"Add an EDM on July 12 - New Camera Release"</em> or <em>"Add a key date on July 4 - Campaign Start".</em>');
+}
+
+function extractDate(text){
+  const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,july:7,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,
+    january:1,february:2,march:3,april:4,june:6,august:8,september:9,october:10,november:11,december:12};
+  let m=text.match(/\d{4}-\d{1,2}-\d{1,2}/);
+  if(m){const p=m[0].split('-');return `${p[0]}-${p[1].padStart(2,'0')}-${p[2].padStart(2,'0')}`;}
+  const patterns=[/(\d{1,2})\s+([a-zA-Z]+)/,/([a-zA-Z]+)\s+(\d{1,2})/];
+  for(const pat of patterns){
+    m=text.match(pat);
+    if(m){
+      let day,mname;
+      if(isNaN(m[1])){mname=m[1].toLowerCase();day=parseInt(m[2]);}
+      else{day=parseInt(m[1]);mname=m[2].toLowerCase();}
+      const mn=months[mname];
+      if(mn){const yr=new Date().getFullYear();return `${yr}-${String(mn).padStart(2,'0')}-${String(day).padStart(2,'0')}`;}
+    }
+  }
+  return null;
+}
+function extractAfterDash(text){const m=text.match(/[-–—]\s*(.+)$/);return m?m[1].trim():null;}
+function extractEventTitle(text){
+  let m=text.match(/[-–—]\s*(.+)$/);if(m)return m[1].trim();
+  m=text.match(/(?:called|titled|named)\s+["']?([^"'\n]+)["']?/i);if(m)return m[1].trim();
+  let t=text.replace(/add|schedule|create|book|an?\s+|edm|email|key date|on\s+\S+\s+\d+/gi,'').trim();
+  t=t.replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}/gi,'').trim();
+  return t||'New Activity';
+}
+function extractType(lower){
+  if(lower.includes('key')||lower.includes('holiday')||lower.includes('public'))return'key';
+  return'edm';
+}
+
+function exportCalendar(){
+  let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Fujifilm Marketing Calendar//EN\r\n';
+  events.forEach(e=>{
+    const dt=e.date.replace(/-/g,'');
+    ics+=`BEGIN:VEVENT\r\nUID:${e.id}@fujifilm\r\nDTSTAMP:${dt}T000000Z\r\nDTSTART;VALUE=DATE:${dt}\r\nDTEND;VALUE=DATE:${dt}\r\nSUMMARY:${e.title} [${e.type.toUpperCase()}]\r\nEND:VEVENT\r\n`;
+  });
+  ics+='END:VCALENDAR';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download='fujifilm-marketing-calendar.ics';a.click();
+}
+
+loadEvents();
+</script>
+</body>
+</html>
